@@ -192,7 +192,7 @@ class _MyAppState extends State<MyApp> {
 
   Future<void> _takePicture() async {
     final XFile file = await CameraPlatform.instance.takePicture(_cameraId);
-    _showInSnackBar('Picture captured to: ${file.path}');
+    _showInSnackBar('Picture captured to: ${file.uri}');
   }
 
   Future<void> _recordTimed(int seconds) async {
@@ -206,7 +206,7 @@ class _MyAppState extends State<MyApp> {
             _recordingTimed = false;
           });
 
-          _showInSnackBar('Video captured to: ${event.file.path}');
+          _showInSnackBar('Video captured to: ${event.file.uri}');
         }
       }));
 
@@ -235,7 +235,7 @@ class _MyAppState extends State<MyApp> {
           final XFile file =
               await CameraPlatform.instance.stopVideoRecording(_cameraId);
 
-          _showInSnackBar('Video captured to: ${file.path}');
+          _showInSnackBar('Video captured to: ${file.uri}');
         }
 
         if (mounted) {
